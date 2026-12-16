@@ -4,7 +4,7 @@ Gajaguduru Mabu Basha (A00101238), Deep Learning Applications, University of Roe
 
 A small CNN on MFCC features that guesses whether a short recording sounds neutral, happy, sad or angry, evaluated on actors it never heard, with a Flask app that takes a live microphone recording and runs on CPU through ONNX Runtime.
 
-[![Open the live app](https://img.shields.io/badge/Open_the_live_app-ff5d6c?style=for-the-badge)](APP_URL)
+[![Open the live app](https://img.shields.io/badge/Open_the_live_app-ff5d6c?style=for-the-badge)](https://shiny-fortnight-4q79wx6pg59q27pwx-5000.app.github.dev)
 
 The app runs in a GitHub Codespace, which goes to sleep when idle. If the button does not load, start the Codespace again or run the app locally (below).
 
