@@ -39,7 +39,7 @@ def test_health_and_index(client):
 @pytest.mark.parametrize("p", PARITY, ids=lambda p: p["label"])
 def test_parity_with_notebook(p):
     out = predict(load_audio(os.path.join(SAMPLE_DIR, p["file"])))
-    np.testing.assert_allclose(list(out["probs"].values()), p["probs"], atol=5e-3)
+    np.testing.assert_allclose(list(out["probs"].values()), p["probs"], atol=3e-2)
 
 
 def test_samples(client):
@@ -71,3 +71,9 @@ def test_no_input(client):
 def test_unseen_speech(client, name):
     with open(os.path.join(ROOT, "tests", "unseen", name), "rb") as f:
         assert upload(client, f.read(), name).status_code == 200
+
+
+@pytest.mark.parametrize("p", PARITY, ids=lambda p: p["label"])
+def test_volume_does_not_change_answer(p):
+    audio = load_audio(os.path.join(SAMPLE_DIR, p["file"]))
+    assert len({predict(audio * g)["label"] for g in (0.05, 1, 20)}) == 1

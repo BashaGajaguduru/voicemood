@@ -99,21 +99,21 @@ footer{padding:110px 0 56px;color:var(--mut);font-size:.9rem}footer a{color:var(
 <section id="how"><div class="wrap split"><h2>How it works</h2>
  <ol class="how">
   <li><b>Listen.</b>The clip is resampled to 16 kHz mono.</li>
-  <li><b>Describe.</b>It becomes 40 MFCC coefficients over time, a compact picture of the shape of the sound.</li>
-  <li><b>Recognise.</b>A three-layer convolutional network with about 286,000 parameters reads that picture.</li>
+  <li><b>Describe.</b>Silence is trimmed and the volume is normalised, so speaking louder does not change the answer.</li>
+  <li><b>Recognise.</b>A Wav2Vec 2.0 speech model (six transformer layers, fine-tuned on acted emotional speech) listens to the raw audio.</li>
   <li><b>Answer.</b>You see all four scores, including the ones that lost.</li>
  </ol></div></section>
 {% if m %}<section id="results"><div class="wrap split"><h2>Measured results</h2><div>
  <table><thead><tr><th>Emotion</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clips</th></tr></thead><tbody>
  {% for c,r in m.per_class.items() %}<tr><td>{{c}}</td><td>{{'%.2f'|format(r.precision)}}</td><td>{{'%.2f'|format(r.recall)}}</td><td>{{'%.2f'|format(r['f1-score'])}}</td><td>{{r.support|int}}</td></tr>{% endfor %}
  </tbody></table>
- <p class="fine">Test set: {{m.n_test}} clips from {{m.test_actors|length}} actors never used for training or model selection. Accuracy {{'%.1f'|format(m.test_accuracy*100)}}%, macro F1 {{'%.3f'|format(m.test_macro_f1)}}. A logistic-regression baseline on the same split reaches macro F1 {{'%.3f'|format(m.baseline_macro_f1)}}.</p>
+ <p class="fine">Test set: {{m.n_test}} clips from 14 speakers never used for training or model selection (4 from RAVDESS, 10 from CREMA-D). Accuracy {{'%.1f'|format(m.test_accuracy*100)}}%, macro F1 {{'%.3f'|format(m.test_macro_f1)}}.</p>
 </div></div></section>{% endif %}
 <section id="limits"><div class="wrap split"><h2>Limits</h2>
- <p class="txt">The model learned from actors speaking two sentences in a studio. Your microphone, room, accent and natural way of talking are all new to it, so expect more mistakes on a live recording than the test score suggests. Confidence is a softmax score and has not been calibrated.</p>
+ <p class="txt">The model learned from actors speaking short scripted sentences. Your microphone, room, accent and natural way of talking are all new to it, so expect more mistakes on a live recording than the test score suggests. Confidence is a softmax score and has not been calibrated.</p>
 </div></section>
 </main>
-<footer><div class="wrap">Gajaguduru Mabu Basha &middot; A00101238 &middot; Deep Learning Applications, University of Roehampton &middot; <a href="https://github.com/BashaGajaguduru/voicemood">Source on GitHub</a><br>Sample clips: RAVDESS, Livingstone &amp; Russo (2018), CC BY-NC-SA 4.0.</div></footer>
+<footer><div class="wrap">Gajaguduru Mabu Basha &middot; A00101238 &middot; Deep Learning Applications, University of Roehampton &middot; <a href="https://github.com/BashaGajaguduru/voicemood">Source on GitHub</a><br>Training data: RAVDESS (Livingstone &amp; Russo 2018, CC BY-NC-SA 4.0) and CREMA-D (Cao et al. 2014, ODbL). Sample clips: RAVDESS.</div></footer>
 <script src="/static/lenis.min.js"></script>
 <script>
 (function(){

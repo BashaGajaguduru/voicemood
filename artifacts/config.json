@@ -1,11 +1,1 @@
-{
- "classes": [
-  "Neutral",
-  "Happy",
-  "Sad",
-  "Angry"
- ],
- "sr": 16000,
- "n_mfcc": 40,
- "max_frames": 200
-}
+{"classes": ["Neutral", "Happy", "Sad", "Angry"], "sr": 16000, "n_samples": 64000, "top_db": 30}

@@ -7,9 +7,9 @@ import time
 import numpy as np
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
-from predictor import ART, ROOT, load_audio, match_level, predict
+from predictor import ART, ROOT, load_audio, predict
 
-STATEMENT = ("A coursework demonstration trained on acted studio speech (RAVDESS). It guesses one of four "
+STATEMENT = ("A coursework demonstration trained on acted studio speech (RAVDESS and CREMA-D). It guesses one of four "
              "labels from how a clip sounds and cannot tell how a person really feels. Do not use it for "
              "diagnosis, hiring, surveillance or any other decision about a person.")
 EXTS = (".wav", ".mp3", ".flac", ".ogg")
@@ -43,9 +43,9 @@ def read_upload(f):
             raise ValueError("That file could not be read as audio. It may be corrupt.") from None
     if len(audio) < 8000:
         raise ValueError("That clip is shorter than half a second. Speak a full sentence.")
-    if np.abs(audio).max() < 0.005:
+    if np.abs(audio).max() < 0.0005:
         raise ValueError("That clip is silent. Check the microphone and try again.")
-    return match_level(audio)
+    return audio
 
 
 @app.get("/")
