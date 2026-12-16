@@ -65,3 +65,5 @@ On macOS port 5000 may be taken by AirPlay. Use `PORT=5050 python app.py` instea
 - Speech clips: RAVDESS, Livingstone and Russo (2018), https://zenodo.org/records/1188976, CC BY-NC-SA 4.0. Only the few clips the app and tests need are included, unmodified, for non-commercial coursework use.
 - Additional training data: CREMA-D, Cao et al. (2014), Open Database License. Not redistributed here.
 - Smooth scrolling: [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Display font: Bricolage Grotesque (SIL OFL).
+
+> Using the zip from Drive? The model file is not inside it (too large). Download `VoiceMood_classifier.onnx` from the same Drive folder and save it as `artifacts/classifier.onnx`, or clone this repository instead.
