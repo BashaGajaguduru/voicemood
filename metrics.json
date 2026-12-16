@@ -1,0 +1,79 @@
+{
+ "seed": 42,
+ "n_train": 448,
+ "n_val": 112,
+ "n_test": 112,
+ "test_actors": [
+  1,
+  9,
+  17,
+  19
+ ],
+ "val_actors": [
+  2,
+  3,
+  20,
+  22
+ ],
+ "best_epoch": 19,
+ "test_accuracy": 0.5535714285714286,
+ "test_macro_f1": 0.47717992390123537,
+ "val_accuracy": 0.6517857142857143,
+ "val_macro_f1": 0.6173558437321589,
+ "baseline_accuracy": 0.5,
+ "baseline_macro_f1": 0.4322302319160054,
+ "per_class": {
+  "Neutral": {
+   "precision": 0.16666666666666666,
+   "recall": 0.0625,
+   "f1-score": 0.09090909090909091,
+   "support": 16.0
+  },
+  "Happy": {
+   "precision": 0.5172413793103449,
+   "recall": 0.46875,
+   "f1-score": 0.4918032786885246,
+   "support": 32.0
+  },
+  "Sad": {
+   "precision": 0.4782608695652174,
+   "recall": 0.6875,
+   "f1-score": 0.5641025641025641,
+   "support": 32.0
+  },
+  "Angry": {
+   "precision": 0.7741935483870968,
+   "recall": 0.75,
+   "f1-score": 0.7619047619047619,
+   "support": 32.0
+  }
+ },
+ "confusion": [
+  [
+   1,
+   4,
+   11,
+   0
+  ],
+  [
+   2,
+   15,
+   9,
+   6
+  ],
+  [
+   1,
+   8,
+   22,
+   1
+  ],
+  [
+   2,
+   2,
+   4,
+   24
+  ]
+ ],
+ "torch": "2.14.1+cu130",
+ "librosa": "0.11.0"
+}

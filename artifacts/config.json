@@ -1,0 +1,11 @@
+{
+ "classes": [
+  "Neutral",
+  "Happy",
+  "Sad",
+  "Angry"
+ ],
+ "sr": 16000,
+ "n_mfcc": 40,
+ "max_frames": 200
+}
