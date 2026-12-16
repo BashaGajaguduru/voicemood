@@ -2,7 +2,7 @@
 
 Gajaguduru Mabu Basha (A00101238), Deep Learning Applications, University of Roehampton.
 
-A small CNN on MFCC features that guesses whether a short recording sounds neutral, happy, sad or angry, evaluated on actors it never heard, with a Flask app that takes a live microphone recording and runs on CPU through ONNX Runtime.
+A fine-tuned Wav2Vec 2.0 model that guesses whether a short recording sounds neutral, happy, sad or angry, evaluated on actors it never heard, with a Flask app that takes a live microphone recording and runs on CPU through ONNX Runtime.
 
 [![Open the live app](https://img.shields.io/badge/Open_the_live_app-ff5d6c?style=for-the-badge)](https://shiny-fortnight-4q79wx6pg59q27pwx-5000.app.github.dev)
 
@@ -19,12 +19,15 @@ The app runs in a GitHub Codespace, which goes to sleep when idle. If the button
 
 ## Results
 
-Test set: 112 clips from 4 actors (1, 9, 17, 19) not used for training or model selection, seed 42.
+Test speakers were not used for training or model selection, seed 42.
 
-| Model | Accuracy | Macro F1 |
+| Model (same 112 RAVDESS test clips, actors 1, 9, 17, 19) | Accuracy | Macro F1 |
 |---|---|---|
-| Logistic regression on MFCC statistics (baseline) | 0.500 | 0.432 |
-| 2D CNN on MFCC (served by the app) | 0.554 | 0.477 |
+| Logistic regression on MFCC statistics | 0.500 | 0.432 |
+| 2D CNN on MFCC (Milestone 2) | 0.554 | 0.477 |
+| Wav2Vec 2.0, 6 layers, fine-tuned on RAVDESS + CREMA-D (served by the app) | **0.804** | **0.802** |
+
+On all 652 test clips (14 speakers, RAVDESS + CREMA-D) the served model reaches 0.779 accuracy and 0.778 macro F1.
 
 ## Run it
 
@@ -51,7 +54,7 @@ On macOS port 5000 may be taken by AirPlay. Use `PORT=5050 python app.py` instea
 | Path | Contents |
 |---|---|
 | `app.py` | Flask routes and input validation |
-| `predictor.py` | MFCC features, level matching for live audio, ONNX inference |
+| `predictor.py` | Audio preprocessing and ONNX inference |
 | `artifacts/` | Exported classifier, config, parity reference, sample clips |
 | `templates/`, `static/` | Web interface |
 | `tests/` | Parity, sample, unseen-input and invalid-input tests |
@@ -60,4 +63,5 @@ On macOS port 5000 may be taken by AirPlay. Use `PORT=5050 python app.py` instea
 ## Data and credits
 
 - Speech clips: RAVDESS, Livingstone and Russo (2018), https://zenodo.org/records/1188976, CC BY-NC-SA 4.0. Only the few clips the app and tests need are included, unmodified, for non-commercial coursework use.
+- Additional training data: CREMA-D, Cao et al. (2014), Open Database License. Not redistributed here.
 - Smooth scrolling: [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Display font: Bricolage Grotesque (SIL OFL).

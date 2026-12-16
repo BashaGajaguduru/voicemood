@@ -11,20 +11,20 @@ Use it for the recorded video and for speaking live in class. Say it in your own
 "I am Mabu Basha, A00101238. My project is VoiceMood. 'I am fine' can sound happy, sad or angry. I wanted to know how much of that a small neural network can hear, on speakers it has never heard before."
 
 ## 1:00 Data and split (1.5 min)
-Show the notebook, sections 2 and 4.
-- RAVDESS, four emotions, 672 clips, 24 actors.
-- Split by actor: 16 to train, 4 to validate, 4 to test. Explain why.
+Show the notebook, section 15.
+- Two datasets: RAVDESS and CREMA-D. Four emotions, about 5,600 clips, 115 actors.
+- Split by speaker: the 14 test speakers were never heard in training. Explain why.
 
 ## 2:30 Model (2 min)
-Show sections 5 and 7.
-- Audio to 40 MFCCs, like a picture of the sound.
-- Three convolution layers, about 286,000 parameters.
-- Baseline: logistic regression on the same split.
+- Wav2Vec 2.0, a model that already learned what speech sounds like. I kept its first six layers and fine-tuned them for the four emotions.
+- Silence is trimmed and volume is normalised first.
+- Exported to ONNX and compressed to 79 MB so it runs on a laptop CPU.
 
 ## 4:30 Results (2 min)
 Show the confusion matrix.
-- CNN 55% accuracy, macro F1 0.48. Baseline 50% and 0.43. Chance is about 25 to 29%.
-- Angry is best. Neutral is worst and is mostly called sad. Explain why.
+- 78% accuracy, macro F1 0.78 on 652 clips from unseen speakers. Chance is about 25%.
+- On the same four RAVDESS test actors: logistic regression 50%, my first CNN 55%, this model 80%.
+- Angry is best. The main mistake is sad heard as neutral, because both are low energy.
 
 ## 6:30 Live demo (3 min)
 1. Show the home page, scroll to Live demo.
@@ -36,13 +36,14 @@ Show the confusion matrix.
 7. Upload a `.txt` file to show invalid input is handled.
 
 ## 9:30 A failure, explained (1 min)
-"When I first deployed it, every normal recording came out Angry. The dataset is very quiet, so the model had learned that loud means angry. I fixed it by matching the volume of new audio to the training data. A better fix would be volume augmentation during training."
+"My first model, a CNN on MFCCs, got 55% and failed live: it had partly learned volume instead of emotion. I moved to Wav2Vec 2.0, added a second dataset and normalised the volume. Now whispering or speaking loudly into the mic does not change the answer by itself."
 
 ## 10:30 Conclusion (30 s)
-"It is better than the baseline and works live, but it is not reliable enough for real decisions about people. Next I would try wav2vec 2.0 features and test on natural speech."
+"It works on speakers it has never heard and runs live, but it is trained on actors, so I would not use it for real decisions about people. Next I would test it on natural conversation."
 
 ## Likely questions
-- **Why MFCC and not wav2vec 2.0 as in your proposal?** It trains in minutes and runs on a laptop CPU in milliseconds. wav2vec 2.0 is the next step.
+- **Why Wav2Vec 2.0?** It is pretrained on a large amount of speech, so it needs much less labelled emotion data and handles new voices better than MFCC features.
+- **Why only six layers?** Smaller and faster, and it fits on GitHub and runs on a CPU.
 - **Why split by actor?** Otherwise the model can recognise the person instead of the emotion.
-- **Why macro F1?** Neutral has half as many clips; macro F1 counts each emotion equally.
+- **Why macro F1?** The classes are not the same size; macro F1 counts each emotion equally.
 - **Why ONNX?** The app then needs no PyTorch and runs fast on CPU.
